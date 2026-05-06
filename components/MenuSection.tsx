@@ -138,7 +138,7 @@ export function MenuSection() {
 
         <nav
           aria-label="Menu categories"
-          className="scrollbar-hide sticky top-[72px] z-40 -mx-2 mb-12 w-full snap-x snap-mandatory overflow-x-auto border-b border-gold-border bg-background py-3 pl-2 pr-8 md:mx-0 md:px-0 md:pr-8 md:snap-none"
+          className="scrollbar-hide sticky top-[80px] z-40 -mx-2 mb-12 w-full snap-x snap-mandatory overflow-x-auto border-b border-gold-border bg-background py-3 pl-2 pr-8 md:mx-0 md:px-0 md:pr-8 md:snap-none"
         >
           <div className="flex w-max min-w-full flex-nowrap justify-start gap-2 md:w-full md:flex-wrap md:justify-center md:gap-3">
             {categories.map(({ id, label }, index) => (
