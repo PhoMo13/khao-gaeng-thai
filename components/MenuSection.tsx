@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { MENU } from '@/lib/constants'
 
 const DRINKS_CATEGORY_NAME = 'Cha Thai Drinks'
@@ -84,8 +84,11 @@ export function MenuSection() {
   }, [drinksSlug, MENU])
 
   const [activeCategory, setActiveCategory] = useState(categories[0]?.id ?? '')
+  const isScrollingFromClick = useRef(false)
 
   const handleScroll = useCallback(() => {
+    if (isScrollingFromClick.current) return
+
     const sections = categories
       .map((cat) => document.getElementById(cat.id))
       .filter((node): node is HTMLElement => node !== null)
@@ -109,12 +112,19 @@ export function MenuSection() {
   }, [handleScroll])
 
   const scrollToCategory = useCallback((id: string) => {
-    const el = document.getElementById(id)
-    if (!el) return
-    const offset = 140
-    const top = el.getBoundingClientRect().top + window.scrollY - offset
-    window.scrollTo({ top, behavior: 'smooth' })
+    isScrollingFromClick.current = true
     setActiveCategory(id)
+
+    const el = document.getElementById(id)
+    if (el) {
+      const offset = 140
+      const top = el.getBoundingClientRect().top + window.scrollY - offset
+      window.scrollTo({ top, behavior: 'smooth' })
+    }
+
+    window.setTimeout(() => {
+      isScrollingFromClick.current = false
+    }, 1000)
   }, [])
 
   return (
@@ -144,9 +154,9 @@ export function MenuSection() {
 
         <nav
           aria-label="Menu categories"
-          className="sticky top-14 z-30 -mx-2 mb-12 overflow-x-auto bg-background/95 px-2 pb-2 pt-2 backdrop-blur-md md:top-16 md:mx-0 md:flex md:flex-wrap md:justify-center md:gap-3 md:overflow-visible md:px-0"
+          className="scrollbar-hide sticky top-14 z-30 -mx-2 mb-12 w-full snap-x snap-mandatory overflow-x-auto bg-background/95 py-2 pl-2 pr-8 backdrop-blur-md md:top-16 md:mx-0 md:px-0 md:pr-8 md:snap-none"
         >
-          <div className="flex min-w-min gap-2 md:flex-wrap md:justify-center md:gap-3">
+          <div className="flex w-max min-w-full flex-nowrap justify-start gap-2 md:w-full md:flex-wrap md:justify-center md:gap-3">
             {categories.map(({ id, label }) => {
               const isActive = activeCategory === id
               return (
@@ -154,7 +164,7 @@ export function MenuSection() {
                   key={id}
                   type="button"
                   onClick={() => scrollToCategory(id)}
-                  className={`shrink-0 rounded-full border px-4 py-2 text-center text-sm font-medium transition-colors md:text-[0.85rem] ${
+                  className={`shrink-0 snap-start rounded-full border px-4 py-2 text-center text-sm font-medium transition-colors md:snap-none md:text-[0.85rem] ${
                     isActive
                       ? 'border-primary bg-primary text-background'
                       : 'border-primary bg-surface text-muted hover:border-primary hover:text-foreground'
