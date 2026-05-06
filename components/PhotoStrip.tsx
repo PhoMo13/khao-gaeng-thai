@@ -14,8 +14,8 @@ const PHOTOS = [
     alt: 'Cha Thai bubble tea milk tea Leeds Market',
   },
   {
-    src: '/images/selection_of_food.jpg',
-    alt: 'Selection of Thai dishes Khao Gaeng Thai',
+    src: '/images/food_and_drink.jpg',
+    alt: 'Crispy chicken rice with Cha Thai bubble tea at Khao Gaeng Thai Leeds',
   },
 ] as const
 

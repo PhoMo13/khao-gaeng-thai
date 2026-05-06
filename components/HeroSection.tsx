@@ -61,8 +61,8 @@ export function HeroSection() {
       >
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/food_and_drink.jpg"
-            alt="Crispy chicken rice with bubble tea at Khao Gaeng Thai, Leeds Kirkgate Market"
+            src="/images/selection_of_food.jpg"
+            alt="Selection of authentic Thai dishes at Khao Gaeng Thai, Leeds Kirkgate Market"
             fill
             priority={true}
             sizes="100vw"
