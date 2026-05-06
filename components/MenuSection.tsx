@@ -119,29 +119,32 @@ export function MenuSection() {
         className="scroll-mt-20 bg-background py-16 px-6 md:scroll-mt-24 md:py-24 md:px-8"
         aria-labelledby="menu-heading"
       >
-      <div className="mx-auto max-w-[1100px]">
-        <header className="mb-10 md:mb-12">
-          <div className="mb-6 flex items-center gap-3">
-            <span className="h-px w-10 shrink-0 bg-primary md:w-12" aria-hidden />
-            <p className="text-[0.75rem] font-medium uppercase tracking-[0.14em] text-primary sm:text-[0.8rem]">
-              What We Serve
+        <div className="mx-auto max-w-[1100px]">
+          <header className="mb-10 md:mb-12">
+            <div className="mb-6 flex items-center gap-3">
+              <span className="h-px w-10 shrink-0 bg-primary md:w-12" aria-hidden />
+              <p className="text-[0.75rem] font-medium uppercase tracking-[0.14em] text-primary sm:text-[0.8rem]">
+                What We Serve
+              </p>
+            </div>
+            <h2
+              id="menu-heading"
+              className="font-display font-light leading-[1.05] tracking-tight text-[clamp(2.5rem,5vw,4rem)] text-[#f5f5f5]"
+            >
+              The <span className="italic text-primary">Menu</span>
+            </h2>
+            <p className="mt-4 max-w-xl text-[0.85rem] leading-relaxed text-muted">
+              Everything cooked fresh to order. Ask us about allergens or spice levels.
             </p>
-          </div>
-          <h2
-            id="menu-heading"
-            className="font-display font-light leading-[1.05] tracking-tight text-[clamp(2.5rem,5vw,4rem)] text-[#f5f5f5]"
-          >
-            The <span className="italic text-primary">Menu</span>
-          </h2>
-          <p className="mt-4 max-w-xl text-[0.85rem] leading-relaxed text-muted">
-            Everything cooked fresh to order. Ask us about allergens or spice levels.
-          </p>
-        </header>
+          </header>
+        </div>
 
-        <nav aria-label="Menu categories" className="mb-12 w-full">
-          <div
-            className="sticky top-[80px] z-40 w-full bg-[#0f0f0f] border-b border-[rgba(232,184,75,0.15)] py-3 px-4 overflow-x-auto scrollbar-hide"
-          >
+        <div
+          role="navigation"
+          aria-label="Menu categories"
+          className="sticky top-[80px] z-40 w-full bg-[#0f0f0f] border-b border-[rgba(232,184,75,0.15)] py-3 px-4 overflow-x-auto"
+        >
+          <div className="mx-auto flex max-w-[1100px] min-w-0 flex-nowrap gap-2 md:flex-wrap md:justify-center md:gap-3">
             {categories.map(({ id, label }, index) => (
               <button
                 key={id}
@@ -156,9 +159,10 @@ export function MenuSection() {
               </button>
             ))}
           </div>
-        </nav>
+        </div>
 
-        <div className="flex flex-col gap-12">
+        <div className="mx-auto mt-12 max-w-[1100px]">
+          <div className="flex flex-col gap-12">
           {MENU.map((block) => {
             const id = slugifyCategory(block.category)
             return (
