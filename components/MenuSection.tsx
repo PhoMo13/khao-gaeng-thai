@@ -75,51 +75,47 @@ function slugifyCategory(name: string): string {
 
 export function MenuSection() {
   const drinksSlug = slugifyCategory(DRINKS_CATEGORY_NAME)
-  const categoryMeta = useMemo(() => {
+  const categories = useMemo(() => {
     const food = MENU.map((block) => ({
-      slug: slugifyCategory(block.category),
+      id: slugifyCategory(block.category),
       label: block.category,
     }))
-    return [...food, { slug: drinksSlug, label: DRINKS_CATEGORY_NAME }]
+    return [...food, { id: drinksSlug, label: DRINKS_CATEGORY_NAME }]
   }, [drinksSlug, MENU])
 
-  const [activeSlug, setActiveSlug] = useState(categoryMeta[0]?.slug ?? '')
+  const [activeCategory, setActiveCategory] = useState(categories[0]?.id ?? '')
 
-  const scrollToSlug = useCallback((slug: string) => {
-    const el = document.getElementById(`menu-cat-${slug}`)
-    el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    setActiveSlug(slug)
-  }, [])
-
-  useEffect(() => {
-    const elements = categoryMeta
-      .map((c) => document.getElementById(`menu-cat-${c.slug}`))
+  const handleScroll = useCallback(() => {
+    const sections = categories
+      .map((cat) => document.getElementById(cat.id))
       .filter((node): node is HTMLElement => node !== null)
 
-    if (elements.length === 0) return
+    let currentActive = sections[0]?.id
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting && e.intersectionRatio > 0)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
-
-        const chosen = visible[0]
-        if (chosen?.target.id.startsWith('menu-cat-')) {
-          setActiveSlug(chosen.target.id.replace('menu-cat-', ''))
-        }
-      },
-      {
-        root: null,
-        rootMargin: '-32% 0px -38% 0px',
-        threshold: [0, 0.05, 0.15, 0.35],
+    sections.forEach((section) => {
+      const rect = section.getBoundingClientRect()
+      if (rect.top <= 150) {
+        currentActive = section.id
       }
-    )
+    })
 
-    elements.forEach((el) => observer.observe(el))
+    setActiveCategory(currentActive ?? '')
+  }, [categories])
 
-    return () => observer.disconnect()
-  }, [categoryMeta])
+  useEffect(() => {
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    handleScroll()
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [handleScroll])
+
+  const scrollToCategory = useCallback((id: string) => {
+    const el = document.getElementById(id)
+    if (!el) return
+    const offset = 140
+    const top = el.getBoundingClientRect().top + window.scrollY - offset
+    window.scrollTo({ top, behavior: 'smooth' })
+    setActiveCategory(id)
+  }, [])
 
   return (
     <section
@@ -151,13 +147,13 @@ export function MenuSection() {
           className="sticky top-14 z-30 -mx-2 mb-12 overflow-x-auto bg-background/95 px-2 pb-2 pt-2 backdrop-blur-md md:top-16 md:mx-0 md:flex md:flex-wrap md:justify-center md:gap-3 md:overflow-visible md:px-0"
         >
           <div className="flex min-w-min gap-2 md:flex-wrap md:justify-center md:gap-3">
-            {categoryMeta.map(({ slug, label }) => {
-              const isActive = activeSlug === slug
+            {categories.map(({ id, label }) => {
+              const isActive = activeCategory === id
               return (
                 <button
-                  key={slug}
+                  key={id}
                   type="button"
-                  onClick={() => scrollToSlug(slug)}
+                  onClick={() => scrollToCategory(id)}
                   className={`shrink-0 rounded-full border px-4 py-2 text-center text-sm font-medium transition-colors md:text-[0.85rem] ${
                     isActive
                       ? 'border-primary bg-primary text-background'
@@ -173,16 +169,16 @@ export function MenuSection() {
 
         <div className="flex flex-col gap-12">
           {MENU.map((block) => {
-            const slug = slugifyCategory(block.category)
+            const id = slugifyCategory(block.category)
             return (
               <section
                 key={block.category}
-                id={`menu-cat-${slug}`}
+                id={id}
                 className="scroll-mt-36 md:scroll-mt-40"
-                aria-labelledby={`heading-${slug}`}
+                aria-labelledby={`heading-${id}`}
               >
                 <h3
-                  id={`heading-${slug}`}
+                  id={`heading-${id}`}
                   className="font-display border-b border-primary pb-3 text-[1.8rem] font-normal leading-tight text-[#f5f5f5]"
                 >
                   {block.category}
@@ -217,7 +213,7 @@ export function MenuSection() {
           })}
 
           <section
-            id={`menu-cat-${drinksSlug}`}
+            id={drinksSlug}
             className="scroll-mt-36 md:scroll-mt-40"
             aria-labelledby={`heading-${drinksSlug}`}
           >
