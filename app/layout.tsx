@@ -121,7 +121,7 @@ export default function RootLayout({
             }),
           }}
         />
-        {children}
+        <div className="pt-[72px]">{children}</div>
         <Footer />
       </body>
     </html>

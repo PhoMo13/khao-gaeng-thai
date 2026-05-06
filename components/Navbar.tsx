@@ -27,11 +27,12 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300 ${
+      className={`fixed left-0 right-0 top-0 z-50 border-b ${
         scrolled
-          ? 'border-gold-border bg-surface/95 backdrop-blur-md'
+          ? 'scrolled border-[rgba(232,184,75,0.15)] bg-[rgba(15,15,15,0.95)] backdrop-blur-[16px]'
           : 'border-transparent bg-transparent'
       }`}
+      style={{ transition: 'background 0.4s ease' }}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link
