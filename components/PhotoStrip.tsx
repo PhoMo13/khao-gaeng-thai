@@ -2,30 +2,30 @@ import Image from 'next/image'
 
 const PHOTOS = [
   {
-    src: 'https://images.unsplash.com/photo-1559314809-0d155014e29e?w=600&q=80',
-    alt: 'Thai food dish',
+    src: '/images/pad_thai.jpg',
+    alt: 'Pad Thai Boran at Khao Gaeng Thai Leeds',
   },
   {
-    src: 'https://images.unsplash.com/photo-1562802378-063ec186a863?w=600&q=80',
-    alt: 'Thai curry and rice',
+    src: '/images/fried_rice.jpg',
+    alt: 'Thai fried rice at Khao Gaeng Thai Leeds',
   },
   {
-    src: 'https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=600&q=80',
-    alt: 'Colourful Thai street food spread',
+    src: '/images/milktea.jpg',
+    alt: 'Cha Thai bubble tea milk tea Leeds Market',
   },
   {
-    src: 'https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=600&q=80',
-    alt: 'Fresh Asian cuisine',
+    src: '/images/selection_of_food.jpg',
+    alt: 'Selection of Thai dishes Khao Gaeng Thai',
   },
 ] as const
 
 export function PhotoStrip() {
   return (
-    <div className="grid h-[280px] w-full grid-cols-2 grid-rows-2 gap-0 md:grid-cols-4 md:grid-rows-1">
+    <div className="grid h-[220px] w-full overflow-hidden md:h-[320px] md:grid-cols-4 md:grid-rows-1 grid-cols-2 grid-rows-2 gap-0">
       {PHOTOS.map((photo) => (
         <div
           key={photo.src}
-          className="relative min-h-0 overflow-hidden"
+          className="relative min-h-0 cursor-pointer overflow-hidden"
         >
           <Image
             src={photo.src}

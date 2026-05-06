@@ -61,19 +61,19 @@ export function HeroSection() {
       >
         <div className="absolute inset-0 z-0">
           <Image
-            src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=1920&q=80"
-            alt="Authentic Thai street food"
+            src="/images/food_and_drink.jpg"
+            alt="Crispy chicken rice with bubble tea at Khao Gaeng Thai, Leeds Kirkgate Market"
             fill
-            className="object-cover"
-            priority
+            priority={true}
             sizes="100vw"
+            style={{ objectFit: 'cover', objectPosition: 'center' }}
           />
         </div>
         <div
           className="absolute inset-0 z-[1]"
           style={{
             background:
-              'linear-gradient(to top, rgba(15,15,15,0.95) 0%, rgba(15,15,15,0.5) 50%, rgba(15,15,15,0.3) 100%)',
+              'linear-gradient(to top, rgba(15,15,15,0.95) 0%, rgba(15,15,15,0.6) 50%, rgba(15,15,15,0.25) 100%)',
           }}
           aria-hidden
         />

@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useMemo, useSyncExternalStore } from 'react'
 import { HOURS, RESTAURANT } from '@/lib/constants'
 
@@ -39,12 +40,18 @@ export function FindUs() {
   }, [])
 
   return (
-    <section
-      id="findus"
-      className="bg-background py-16 px-6 md:py-24 md:px-8"
-      aria-labelledby="find-us-heading"
-    >
-      <div className="mx-auto max-w-[1100px]">
+    <section id="findus" className="bg-background" aria-labelledby="find-us-heading">
+      <div className="relative mb-12 h-[300px] w-full overflow-hidden rounded-[2px]">
+        <Image
+          src="/images/the_stall.jpg"
+          alt="Khao Gaeng Thai stall Unit 1 Leeds Kirkgate Market"
+          fill
+          className="object-cover"
+          style={{ objectPosition: 'center 40%' }}
+          sizes="100vw"
+        />
+      </div>
+      <div className="mx-auto max-w-[1100px] px-6 pb-16 md:px-8 md:pb-24">
         <header className="mb-12 text-center md:mb-14">
           <div className="mb-6 flex items-center justify-center gap-3">
             <span className="h-px w-10 shrink-0 bg-primary md:w-12" aria-hidden />
