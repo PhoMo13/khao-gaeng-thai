@@ -72,7 +72,7 @@ export function FindUs() {
             <div className="overflow-hidden rounded-[2px] border border-gold-border">
               <div
                 style={{
-                  filter: 'grayscale(100%) invert(90%) contrast(90%)',
+                  filter: 'grayscale(50%) invert(85%) contrast(85%)',
                 }}
               >
                 <iframe
