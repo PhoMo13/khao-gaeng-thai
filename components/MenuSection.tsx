@@ -138,11 +138,10 @@ export function MenuSection() {
           </p>
         </header>
 
-        <nav
-          aria-label="Menu categories"
-          className="scrollbar-hide sticky top-20 z-40 -mx-2 mb-12 w-full snap-x snap-mandatory overflow-x-auto border-b border-[rgba(232,184,75,0.15)] bg-[#0f0f0f] py-3 pl-2 pr-8 md:mx-0 md:px-0 md:pr-8 md:snap-none"
-        >
-          <div className="flex w-max min-w-full flex-nowrap justify-start gap-2 md:w-full md:flex-wrap md:justify-center md:gap-3">
+        <nav aria-label="Menu categories" className="mb-12 w-full">
+          <div
+            className="scrollbar-hide sticky top-[80px] z-40 flex w-full min-w-0 snap-x snap-mandatory flex-nowrap justify-start gap-2 overflow-x-auto border-b border-[rgba(232,184,75,0.15)] bg-[#0f0f0f] py-3 px-4 md:flex-wrap md:justify-center md:gap-3 md:snap-none"
+          >
             {categories.map(({ id, label }, index) => (
               <button
                 key={id}
