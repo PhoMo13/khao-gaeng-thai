@@ -10,8 +10,8 @@ const PHOTOS = [
     alt: 'Thai fried rice at Khao Gaeng Thai Leeds',
   },
   {
-    src: '/images/milktea.jpg',
-    alt: 'Cha Thai bubble tea milk tea Leeds Market',
+    src: '/images/soup.jpg',
+    alt: 'Thai red curry with rice at Khao Gaeng Thai Leeds Kirkgate Market',
   },
   {
     src: '/images/food_and_drink.jpg',
