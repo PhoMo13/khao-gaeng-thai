@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { useCallback, useState } from 'react'
 import { RESTAURANT } from '@/lib/constants'
@@ -20,15 +21,16 @@ export function Navbar() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link
           href="/"
-          className="group flex min-w-0 flex-col leading-tight"
+          className="flex shrink-0 items-center"
           onClick={closeMenu}
         >
-          <span className="font-display text-xl tracking-tight text-foreground transition-colors group-hover:text-primary sm:text-2xl">
-            {RESTAURANT.name}
-          </span>
-          <span className="hidden truncate text-xs text-muted sm:block">
-            {RESTAURANT.tagline}
-          </span>
+          <Image
+            src="/images/logo.jpg"
+            alt="Khao Gaeng Thai — Thai Street Food Leeds"
+            width={64}
+            height={64}
+            className="rounded-full"
+          />
         </Link>
 
         <nav
