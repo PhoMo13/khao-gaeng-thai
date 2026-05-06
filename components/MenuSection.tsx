@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useMemo, useRef } from 'react'
 import { MENU } from '@/lib/constants'
 
 const DRINKS_CATEGORY_NAME = 'Cha Thai Drinks'
@@ -83,56 +83,40 @@ export function MenuSection() {
     return [...food, { id: drinksSlug, label: DRINKS_CATEGORY_NAME }]
   }, [drinksSlug, MENU])
 
-  const [activeCategory, setActiveCategory] = useState(categories[0]?.id ?? '')
-  const isScrollingFromClick = useRef(false)
+  const categoryButtonRefs = useRef<(HTMLButtonElement | null)[]>([])
 
-  const handleScroll = useCallback(() => {
-    if (isScrollingFromClick.current) return
-
-    const sections = categories
-      .map((cat) => document.getElementById(cat.id))
-      .filter((node): node is HTMLElement => node !== null)
-
-    let currentActive = sections[0]?.id
-
-    sections.forEach((section) => {
-      const rect = section.getBoundingClientRect()
-      if (rect.top <= 150) {
-        currentActive = section.id
-      }
-    })
-
-    setActiveCategory(currentActive ?? '')
-  }, [categories])
-
-  useEffect(() => {
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    handleScroll()
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [handleScroll])
-
-  const scrollToCategory = useCallback((id: string) => {
-    isScrollingFromClick.current = true
-    setActiveCategory(id)
-
-    const el = document.getElementById(id)
-    if (el) {
+  const scrollToCategory = useCallback(
+    (id: string) => {
+      const el = document.getElementById(id)
+      if (!el) return
       const offset = 140
       const top = el.getBoundingClientRect().top + window.scrollY - offset
       window.scrollTo({ top, behavior: 'smooth' })
-    }
 
-    window.setTimeout(() => {
-      isScrollingFromClick.current = false
-    }, 1000)
-  }, [])
+      categoryButtonRefs.current.forEach((btn, index) => {
+        if (!btn) return
+        const catId = categories[index]?.id
+        if (catId === id) btn.classList.add('selected')
+        else btn.classList.remove('selected')
+      })
+    },
+    [categories]
+  )
 
   return (
-    <section
-      id="menu"
-      className="scroll-mt-20 bg-background py-16 px-6 md:scroll-mt-24 md:py-24 md:px-8"
-      aria-labelledby="menu-heading"
-    >
+    <>
+      <style>{`
+        button.menu-category-pill.selected {
+          background-color: #e8b84b;
+          color: #0f0f0f;
+          border-color: #e8b84b;
+        }
+      `}</style>
+      <section
+        id="menu"
+        className="scroll-mt-20 bg-background py-16 px-6 md:scroll-mt-24 md:py-24 md:px-8"
+        aria-labelledby="menu-heading"
+      >
       <div className="mx-auto max-w-[1100px]">
         <header className="mb-10 md:mb-12">
           <div className="mb-6 flex items-center gap-3">
@@ -157,23 +141,19 @@ export function MenuSection() {
           className="scrollbar-hide sticky top-14 z-30 -mx-2 mb-12 w-full snap-x snap-mandatory overflow-x-auto bg-background/95 py-2 pl-2 pr-8 backdrop-blur-md md:top-16 md:mx-0 md:px-0 md:pr-8 md:snap-none"
         >
           <div className="flex w-max min-w-full flex-nowrap justify-start gap-2 md:w-full md:flex-wrap md:justify-center md:gap-3">
-            {categories.map(({ id, label }) => {
-              const isActive = activeCategory === id
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => scrollToCategory(id)}
-                  className={`shrink-0 snap-start rounded-full border px-4 py-2 text-center text-sm font-medium transition-colors md:snap-none md:text-[0.85rem] ${
-                    isActive
-                      ? 'border-primary bg-primary text-background'
-                      : 'border-primary bg-surface text-muted hover:border-primary hover:text-foreground'
-                  }`}
-                >
-                  {label}
-                </button>
-              )
-            })}
+            {categories.map(({ id, label }, index) => (
+              <button
+                key={id}
+                ref={(node) => {
+                  categoryButtonRefs.current[index] = node
+                }}
+                type="button"
+                onClick={() => scrollToCategory(id)}
+                className="menu-category-pill shrink-0 snap-start rounded-full border border-primary bg-surface px-4 py-2 text-center text-sm font-medium text-muted transition-colors hover:border-primary hover:text-foreground md:snap-none md:text-[0.85rem]"
+              >
+                {label}
+              </button>
+            ))}
           </div>
         </nav>
 
@@ -262,5 +242,6 @@ export function MenuSection() {
         </div>
       </div>
     </section>
+    </>
   )
 }
