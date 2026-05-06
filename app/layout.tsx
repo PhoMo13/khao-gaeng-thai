@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Cormorant_Garamond, DM_Sans } from 'next/font/google'
+import { Footer } from '@/components/Footer'
 import { Navbar } from '@/components/Navbar'
 import { RESTAURANT } from '@/lib/constants'
 import './globals.css'
@@ -45,6 +46,7 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col">
         <Navbar />
         {children}
+        <Footer />
       </body>
     </html>
   )
