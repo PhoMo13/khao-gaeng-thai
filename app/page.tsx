@@ -1,4 +1,5 @@
 import { AboutStrip } from '@/components/AboutStrip'
+import { FindUs } from '@/components/FindUs'
 import { HeroSection } from '@/components/HeroSection'
 import { MenuSection } from '@/components/MenuSection'
 import { OrderSection } from '@/components/OrderSection'
@@ -10,6 +11,7 @@ export default function Home() {
       <AboutStrip />
       <MenuSection />
       <OrderSection />
+      <FindUs />
     </main>
   )
 }
