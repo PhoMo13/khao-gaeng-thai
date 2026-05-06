@@ -47,9 +47,7 @@ export function Navbar() {
             </a>
           ))}
           <a
-            href={RESTAURANT.uberEats}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#order"
             className="ml-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-background shadow-sm transition-opacity hover:opacity-90"
           >
             Order online
@@ -58,9 +56,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-2 md:hidden">
           <a
-            href={RESTAURANT.uberEats}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#order"
             className="rounded-md bg-primary px-3 py-2 text-xs font-semibold text-background"
           >
             Order
