@@ -222,7 +222,7 @@ export function MenuSection() {
             <div className="mt-8 flex flex-col gap-10">
               {DRINK_GROUPS.map((group) => (
                 <div key={group.title}>
-                  <h4 className="font-display text-[1.05rem] font-normal text-[#f5f5f5]">
+                  <h4 className="mt-6 mb-2 font-display text-base font-medium tracking-[0.05em] text-[#f5f5f5]">
                     {group.title}
                   </h4>
                   <ul className="mt-4 list-none p-0">
