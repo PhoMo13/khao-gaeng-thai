@@ -48,7 +48,12 @@ export function AboutStrip() {
       aria-label="Ratings, location, and hours"
     >
       <div className="flex flex-wrap justify-center gap-x-6 gap-y-10 sm:gap-x-8 lg:flex-nowrap lg:justify-center lg:gap-12">
-        <div className="flex min-w-[140px] basis-[calc(50%-12px)] flex-col items-center text-center sm:basis-[calc(50%-16px)] lg:basis-0 lg:border-r lg:border-gold-border lg:pr-12 lg:min-w-0 lg:flex-1">
+        <a
+          href={RESTAURANT.tripadvisor}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex min-w-[140px] basis-[calc(50%-12px)] flex-col items-center text-center transition-opacity hover:opacity-90 sm:basis-[calc(50%-16px)] lg:basis-0 lg:border-r lg:border-gold-border lg:pr-12 lg:min-w-0 lg:flex-1"
+        >
           <p className="font-display text-[2.5rem] leading-none text-primary">
             {RESTAURANT.ratings.tripadvisor}
           </p>
@@ -58,9 +63,14 @@ export function AboutStrip() {
           <p className="mt-2 max-w-[12rem] text-[0.65rem] leading-snug text-muted">
             42 reviews · Travellers Choice
           </p>
-        </div>
+        </a>
 
-        <div className="flex min-w-[140px] basis-[calc(50%-12px)] flex-col items-center text-center sm:basis-[calc(50%-16px)] lg:basis-0 lg:border-r lg:border-gold-border lg:px-12 lg:min-w-0 lg:flex-1">
+        <a
+          href={RESTAURANT.uberEats}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex min-w-[140px] basis-[calc(50%-12px)] flex-col items-center text-center transition-opacity hover:opacity-90 sm:basis-[calc(50%-16px)] lg:basis-0 lg:border-r lg:border-gold-border lg:px-12 lg:min-w-0 lg:flex-1"
+        >
           <p className="font-display text-[2.5rem] leading-none text-primary">
             {RESTAURANT.ratings.uberEats}
           </p>
@@ -70,7 +80,7 @@ export function AboutStrip() {
           <p className="mt-2 text-[0.65rem] text-muted">
             {RESTAURANT.ratings.reviews} ratings
           </p>
-        </div>
+        </a>
 
         <div className="flex min-w-[140px] basis-[calc(50%-12px)] flex-col items-center text-center sm:basis-[calc(50%-16px)] lg:basis-0 lg:border-r lg:border-gold-border lg:px-12 lg:min-w-0 lg:flex-1">
           <span className="text-2xl leading-none" aria-hidden>

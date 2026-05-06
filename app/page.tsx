@@ -7,7 +7,7 @@ import { PhotoStrip } from '@/components/PhotoStrip'
 
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col">
+    <main className="flex min-h-0 w-full max-w-[100vw] flex-1 flex-col overflow-x-hidden">
       <HeroSection />
       <AboutStrip />
       <PhotoStrip />

@@ -130,12 +130,22 @@ export function HeroSection() {
             </div>
 
             <div className="hero-fade-up hero-delay-5 mt-8 flex flex-wrap gap-2">
-              <span className="inline-flex items-center rounded-full border border-primary bg-surface px-3 py-1.5 text-[0.72rem] font-medium text-foreground/90">
+              <a
+                href={RESTAURANT.uberEats}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center rounded-full border border-primary bg-surface px-3 py-1.5 text-[0.72rem] font-medium text-foreground/90 transition-opacity hover:opacity-90"
+              >
                 ⭐ {RESTAURANT.ratings.uberEats} on Uber Eats
-              </span>
-              <span className="inline-flex items-center rounded-full border border-primary bg-surface px-3 py-1.5 text-[0.72rem] font-medium text-foreground/90">
+              </a>
+              <a
+                href={RESTAURANT.tripadvisor}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center rounded-full border border-primary bg-surface px-3 py-1.5 text-[0.72rem] font-medium text-foreground/90 transition-opacity hover:opacity-90"
+              >
                 ⭐ {RESTAURANT.ratings.tripadvisor} on TripAdvisor
-              </span>
+              </a>
             </div>
           </div>
         </div>

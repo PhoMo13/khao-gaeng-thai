@@ -45,7 +45,7 @@ export function OrderSection() {
               href={RESTAURANT.uberEats}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 block w-full rounded-sm bg-primary py-3 text-center text-sm font-semibold text-background shadow-md transition-transform hover:-translate-y-0.5 hover:shadow-[0_12px_40px_-8px_rgba(232,184,75,0.45)]"
+              className="mt-8 flex min-h-[44px] w-full items-center justify-center rounded-sm bg-primary py-3 text-center text-sm font-semibold text-background shadow-md transition-transform hover:-translate-y-0.5 hover:shadow-[0_12px_40px_-8px_rgba(232,184,75,0.45)]"
             >
               Order on Uber Eats
             </a>
@@ -65,7 +65,7 @@ export function OrderSection() {
               href={RESTAURANT.deliveroo}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 block w-full rounded-sm border border-primary bg-transparent py-3 text-center text-sm font-semibold text-primary transition-colors hover:bg-primary/10"
+              className="mt-8 flex min-h-[44px] w-full items-center justify-center rounded-sm border border-primary bg-transparent py-3 text-center text-sm font-semibold text-primary transition-colors hover:bg-primary/10"
             >
               Order on Deliveroo
             </a>
@@ -103,7 +103,7 @@ export function OrderSection() {
           </div>
           <a
             href={phoneHref}
-            className="inline-flex shrink-0 items-center justify-center rounded-sm border border-gold-border px-6 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-surface-2 sm:self-center"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-sm border border-gold-border px-6 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-surface-2 sm:self-center"
           >
             Call Now
           </a>

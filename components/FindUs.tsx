@@ -103,7 +103,7 @@ export function FindUs() {
                 href={RESTAURANT.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary transition-opacity hover:opacity-90"
+                className="mt-4 inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-primary transition-opacity hover:opacity-90"
               >
                 Get Directions
                 <svg

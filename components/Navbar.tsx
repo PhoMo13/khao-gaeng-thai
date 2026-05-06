@@ -2,21 +2,37 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { RESTAURANT } from '@/lib/constants'
 
 const navLinks = [
   { label: 'Menu', href: '#menu' },
-  { label: 'Find us', href: '#findus' },
+  { label: 'Find Us', href: '#findus' },
 ] as const
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
 
   const closeMenu = useCallback(() => setMenuOpen(false), [])
 
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   return (
-    <header className="sticky top-0 z-50 border-b border-gold-border bg-surface/95 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300 ${
+        scrolled
+          ? 'border-gold-border bg-surface/95 backdrop-blur-md'
+          : 'border-transparent bg-transparent'
+      }`}
+    >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link
           href="/"
@@ -40,14 +56,14 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="rounded-md px-3 py-2 text-sm font-medium text-foreground/90 transition-colors hover:bg-surface-2 hover:text-primary"
+              className="inline-flex min-h-[44px] items-center rounded-md px-3 py-2 text-sm font-medium text-foreground/90 transition-colors hover:bg-surface-2 hover:text-primary"
             >
               {link.label}
             </a>
           ))}
           <a
             href="#order"
-            className="ml-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-background shadow-sm transition-opacity hover:opacity-90"
+            className="ml-2 inline-flex min-h-[44px] items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-background shadow-sm transition-opacity hover:opacity-90"
           >
             Order online
           </a>
@@ -56,13 +72,14 @@ export function Navbar() {
         <div className="flex items-center gap-2 md:hidden">
           <a
             href="#order"
-            className="rounded-md bg-primary px-3 py-2 text-xs font-semibold text-background"
+            onClick={closeMenu}
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-primary px-4 py-2 text-xs font-semibold text-background"
           >
             Order
           </a>
           <button
             type="button"
-            className="inline-flex items-center justify-center rounded-md border border-gold-border bg-surface-2 p-2 text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-gold-border bg-surface-2 p-2 text-foreground transition-colors hover:border-primary/40 hover:text-primary"
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
@@ -105,17 +122,24 @@ export function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                className="rounded-md px-3 py-3 text-base font-medium text-foreground transition-colors hover:bg-surface-2 hover:text-primary"
+                className="flex min-h-[44px] items-center rounded-md px-3 py-3 text-base font-medium text-foreground transition-colors hover:bg-surface-2 hover:text-primary"
                 onClick={closeMenu}
               >
                 {link.label}
               </a>
             ))}
             <a
+              href="#order"
+              className="flex min-h-[44px] items-center rounded-md px-3 py-3 text-base font-semibold text-primary transition-colors hover:bg-surface-2"
+              onClick={closeMenu}
+            >
+              Order online
+            </a>
+            <a
               href={RESTAURANT.deliveroo}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-md px-3 py-3 text-base font-medium text-muted transition-colors hover:bg-surface-2 hover:text-primary"
+              className="flex min-h-[44px] items-center rounded-md px-3 py-3 text-base font-medium text-muted transition-colors hover:bg-surface-2 hover:text-primary"
               onClick={closeMenu}
             >
               Deliveroo

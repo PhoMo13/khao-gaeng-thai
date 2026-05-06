@@ -4,10 +4,12 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
   }
 
   body {
     @apply bg-background font-body text-foreground antialiased;
+    overflow-x: hidden;
   }
 }
 

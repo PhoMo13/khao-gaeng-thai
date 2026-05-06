@@ -57,6 +57,20 @@ export function Footer() {
               Authentic Bangkok street food cooked fresh to order in the heart of
               Leeds Kirkgate Market.
             </p>
+            <nav
+              className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[0.78rem]"
+              aria-label="Footer sections"
+            >
+              <a href="#menu" className="text-muted transition-colors hover:text-primary">
+                Menu
+              </a>
+              <a href="#order" className="text-muted transition-colors hover:text-primary">
+                Order Online
+              </a>
+              <a href="#findus" className="text-muted transition-colors hover:text-primary">
+                Find Us
+              </a>
+            </nav>
             <div className="mt-6 flex gap-4">
               <a
                 href={RESTAURANT.instagram}
@@ -158,7 +172,7 @@ export function Footer() {
               href={RESTAURANT.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-[0.8rem] inline-flex items-center gap-2 text-[0.75rem] tracking-[0.1em] text-primary transition-opacity hover:opacity-90"
+              className="mt-[0.8rem] inline-flex min-h-[44px] items-center gap-2 text-[0.75rem] tracking-[0.1em] text-primary transition-opacity hover:opacity-90"
             >
               Get Directions
               <svg
