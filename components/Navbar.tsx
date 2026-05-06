@@ -7,7 +7,6 @@ import { RESTAURANT } from '@/lib/constants'
 
 const navLinks = [
   { label: 'Menu', href: '#menu' },
-  { label: 'Order', href: '#order' },
   { label: 'Find us', href: '#findus' },
 ] as const
 
