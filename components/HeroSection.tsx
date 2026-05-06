@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { RESTAURANT } from '@/lib/constants'
 
 const eyebrowFromAddress = (() => {
@@ -58,48 +59,33 @@ export function HeroSection() {
         className="hero-root relative isolate min-h-[100svh] w-full overflow-hidden"
         aria-labelledby="hero-heading"
       >
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=1920&q=80"
+            alt="Authentic Thai street food"
+            fill
+            className="object-cover"
+            priority
+            sizes="100vw"
+          />
+        </div>
         <div
-          className="absolute inset-0 z-0"
+          className="absolute inset-0 z-[1]"
           style={{
             background:
-              'linear-gradient(135deg, #1a0a00 0%, #2d1200 30%, #1a0800 60%, #0f0f0f 100%)',
+              'linear-gradient(to top, rgba(15,15,15,0.95) 0%, rgba(15,15,15,0.5) 50%, rgba(15,15,15,0.3) 100%)',
           }}
           aria-hidden
         />
-        <div
-          className="absolute inset-0 z-[1] bg-black/55"
-          aria-hidden
-        />
-
-        <svg
-          className="pointer-events-none absolute inset-0 z-[2] h-full w-full opacity-[0.045] mix-blend-overlay"
-          aria-hidden
-        >
-          <filter id="hero-noise" x="0%" y="0%" width="100%" height="100%">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.65"
-              numOctaves="4"
-              stitchTiles="stitch"
-              result="noise"
-            />
-            <feColorMatrix
-              type="matrix"
-              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"
-              in="noise"
-            />
-          </filter>
-          <rect width="100%" height="100%" filter="url(#hero-noise)" />
-        </svg>
 
         <p
-          className="pointer-events-none absolute right-0 top-0 z-[3] select-none font-display text-[clamp(3.5rem,18vw,14rem)] font-light leading-none text-foreground opacity-[0.04]"
+          className="pointer-events-none absolute right-0 top-0 z-[2] select-none font-display text-[clamp(3.5rem,18vw,14rem)] font-light leading-none text-foreground opacity-[0.04]"
           aria-hidden
         >
           ข้าวแกง
         </p>
 
-        <div className="relative z-[4] flex min-h-[100svh] flex-col justify-end px-4 pb-14 pt-28 sm:px-6 sm:pb-16 md:px-10 lg:px-14">
+        <div className="relative z-[2] flex min-h-[100svh] flex-col justify-end px-4 pb-14 pt-28 sm:px-6 sm:pb-16 md:px-10 lg:px-14">
           <div className="max-w-[700px]">
             <div className="hero-fade-up hero-delay-1 mb-6 flex items-center gap-3">
               <span
@@ -155,7 +141,7 @@ export function HeroSection() {
         </div>
 
         <div
-          className="hero-fade-up hero-delay-7 pointer-events-none absolute bottom-10 right-6 z-[5] flex flex-col items-center gap-3 md:bottom-14 md:right-10"
+          className="hero-fade-up hero-delay-7 pointer-events-none absolute bottom-10 right-6 z-[2] flex flex-col items-center gap-3 md:bottom-14 md:right-10"
           aria-hidden
         >
           <span className="text-[0.65rem] font-medium uppercase tracking-[0.28em] text-muted [writing-mode:vertical-rl]">
