@@ -1,6 +1,7 @@
 import { AboutStrip } from '@/components/AboutStrip'
 import { HeroSection } from '@/components/HeroSection'
 import { MenuSection } from '@/components/MenuSection'
+import { OrderSection } from '@/components/OrderSection'
 
 export default function Home() {
   return (
@@ -8,6 +9,7 @@ export default function Home() {
       <HeroSection />
       <AboutStrip />
       <MenuSection />
+      <OrderSection />
     </main>
   )
 }
