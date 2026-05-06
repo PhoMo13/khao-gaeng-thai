@@ -194,7 +194,7 @@ export function MenuSection() {
                           {item.description}
                         </p>
                       </div>
-                      <p className="shrink-0 pt-0.5 font-display text-[1.1rem] text-primary">
+                      <p className="shrink-0 pt-0.5 font-body text-base font-semibold text-primary">
                         {item.price}
                       </p>
                     </li>
@@ -236,7 +236,7 @@ export function MenuSection() {
                             {item.name}
                           </p>
                         </div>
-                        <p className="shrink-0 pt-0.5 font-display text-[1.1rem] text-primary">
+                        <p className="shrink-0 pt-0.5 font-body text-base font-semibold text-primary">
                           {item.price}
                         </p>
                       </li>
