@@ -5,64 +5,66 @@ import { MENU } from '@/lib/constants'
 
 const DRINKS_CATEGORY_NAME = 'Cha Thai Drinks'
 
-const DRINK_GROUPS: readonly { readonly heading: string; readonly items: readonly string[] }[] =
-  [
-    {
-      heading: 'Brown Sugar — Reg £4.80 / Large £5.80',
-      items: [
-        'Fresh Milk Brown Sugar Pearl',
-        'Thai Milk Tea Brown Sugar Pearl',
-        'Thai Green Milk Tea Brown Sugar Pearl',
-        'Taro Milk Brown Sugar Pearl',
-        'Assam Milk Tea Brown Sugar Pearl',
-      ],
-    },
-    {
-      heading: 'Thai Tea & Coffee — Reg £4.00 / Large £5.00',
-      items: [
-        'Thai Milk Tea',
-        'Thai Green Milk Tea',
-        'Thai Iced Coffee',
-        'Thai Pink Milk',
-        'Taro Milk',
-        'Chocolate Milk',
-        'Assam Milk Tea',
-      ],
-    },
-    {
-      heading: 'Fruit Tea — Reg £4.00 / Large £5.00',
-      items: [
-        'Peach Green Tea',
-        'Passion Fruit Green Tea',
-        'Mango Green Tea',
-        'Strawberry Green Tea',
-        'Lemon Black Tea',
-      ],
-    },
-    {
-      heading: 'Frappe — Reg £4.50 / Large £5.50',
-      items: [
-        'Thai Milk Tea Frappe',
-        'Thai Green Milk Tea Frappe',
-        'Thai Coffee Frappe',
-        'Thai Pink Milk Frappe',
-        'Taro Milk Frappe',
-        'Passion Fruit Green Tea Frappe',
-        'Mango Green Tea Frappe',
-        'Peach Green Tea Frappe',
-        'Chocolate Milk Frappe',
-      ],
-    },
-    {
-      heading: 'Toppings — 50p each',
-      items: [
-        'Tapioca Pearl',
-        'Coconut Jelly',
-        'Mango Popping',
-        'Passion Fruit Popping',
-      ],
-    },
-  ]
+const DRINK_GROUPS: readonly {
+  readonly title: string
+  readonly items: readonly { readonly name: string; readonly price: string }[]
+}[] = [
+  {
+    title: 'Brown Sugar',
+    items: [
+      { name: 'Fresh Milk Brown Sugar Pearl', price: '£4.80 / £5.80' },
+      { name: 'Thai Milk Tea Brown Sugar Pearl', price: '£4.80 / £5.80' },
+      { name: 'Thai Green Milk Tea Brown Sugar Pearl', price: '£4.80 / £5.80' },
+      { name: 'Taro Milk Brown Sugar Pearl', price: '£4.80 / £5.80' },
+      { name: 'Assam Milk Tea Brown Sugar Pearl', price: '£4.80 / £5.80' },
+    ],
+  },
+  {
+    title: 'Thai Tea & Coffee',
+    items: [
+      { name: 'Thai Milk Tea', price: '£4.00 / £5.00' },
+      { name: 'Thai Green Milk Tea', price: '£4.00 / £5.00' },
+      { name: 'Thai Iced Coffee', price: '£4.00 / £5.00' },
+      { name: 'Thai Pink Milk', price: '£4.00 / £5.00' },
+      { name: 'Taro Milk', price: '£4.00 / £5.00' },
+      { name: 'Chocolate Milk', price: '£4.00 / £5.00' },
+      { name: 'Assam Milk Tea', price: '£4.00 / £5.00' },
+    ],
+  },
+  {
+    title: 'Fruit Tea',
+    items: [
+      { name: 'Peach Green Tea', price: '£4.00 / £5.00' },
+      { name: 'Passion Fruit Green Tea', price: '£4.00 / £5.00' },
+      { name: 'Mango Green Tea', price: '£4.00 / £5.00' },
+      { name: 'Strawberry Green Tea', price: '£4.00 / £5.00' },
+      { name: 'Lemon Black Tea', price: '£4.00 / £5.00' },
+    ],
+  },
+  {
+    title: 'Frappe',
+    items: [
+      { name: 'Thai Milk Tea Frappe', price: '£4.50 / £5.50' },
+      { name: 'Thai Green Milk Tea Frappe', price: '£4.50 / £5.50' },
+      { name: 'Thai Coffee Frappe', price: '£4.50 / £5.50' },
+      { name: 'Thai Pink Milk Frappe', price: '£4.50 / £5.50' },
+      { name: 'Taro Milk Frappe', price: '£4.50 / £5.50' },
+      { name: 'Passion Fruit Green Tea Frappe', price: '£4.50 / £5.50' },
+      { name: 'Mango Green Tea Frappe', price: '£4.50 / £5.50' },
+      { name: 'Peach Green Tea Frappe', price: '£4.50 / £5.50' },
+      { name: 'Chocolate Milk Frappe', price: '£4.50 / £5.50' },
+    ],
+  },
+  {
+    title: 'Toppings',
+    items: [
+      { name: 'Tapioca Pearl', price: '50p' },
+      { name: 'Coconut Jelly', price: '50p' },
+      { name: 'Mango Popping', price: '50p' },
+      { name: 'Passion Fruit Popping', price: '50p' },
+    ],
+  },
+]
 
 function slugifyCategory(name: string): string {
   return name
@@ -219,18 +221,23 @@ export function MenuSection() {
 
             <div className="mt-8 flex flex-col gap-10">
               {DRINK_GROUPS.map((group) => (
-                <div key={group.heading}>
+                <div key={group.title}>
                   <h4 className="font-display text-[1.05rem] font-normal text-[#f5f5f5]">
-                    {group.heading}
+                    {group.title}
                   </h4>
                   <ul className="mt-4 list-none p-0">
-                    {group.items.map((line) => (
+                    {group.items.map((item) => (
                       <li
-                        key={line}
-                        className="border-b border-[rgba(232,184,75,0.1)] py-4"
+                        key={item.name}
+                        className="flex flex-row items-start justify-between gap-4 border-b border-[rgba(232,184,75,0.1)] py-4"
                       >
-                        <p className="text-[0.95rem] font-medium leading-snug text-[#f5f5f5]">
-                          {line}
+                        <div className="min-w-0 flex-1">
+                          <p className="text-[0.95rem] font-medium leading-snug text-[#f5f5f5]">
+                            {item.name}
+                          </p>
+                        </div>
+                        <p className="shrink-0 pt-0.5 font-display text-[1.1rem] text-primary">
+                          {item.price}
                         </p>
                       </li>
                     ))}
